@@ -1,0 +1,12 @@
+const mongoose = require("mongoose");
+
+const connectDB = async () => {
+  const connection = await mongoose.connect(process.env.MONGO_URI, {
+    dbName: "seo_dashboard",
+  });
+
+  console.log(`MongoDB Connected: ${connection.connection.host}`);
+  console.log(`Database: ${connection.connection.name}`);
+};
+
+module.exports = connectDB;
